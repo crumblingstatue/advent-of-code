@@ -1,4 +1,4 @@
-#![feature(get_many_mut, iter_array_chunks)]
+#![feature(iter_array_chunks)]
 
 type Crate = u8;
 
@@ -21,14 +21,14 @@ impl std::fmt::Debug for Cargo {
 
 impl Cargo {
     fn move_(&mut self, amount: usize, src: usize, dst: usize) {
-        let [src, dst] = self.stacks.get_many_mut([src, dst]).unwrap();
+        let [src, dst] = self.stacks.get_disjoint_mut([src, dst]).unwrap();
         for _ in 0..amount {
             let item = src.pop().unwrap();
             dst.push(item);
         }
     }
     fn move_9001(&mut self, amount: usize, src: usize, dst: usize) {
-        let [src, dst] = self.stacks.get_many_mut([src, dst]).unwrap();
+        let [src, dst] = self.stacks.get_disjoint_mut([src, dst]).unwrap();
         let mut buf = Vec::new();
         for _ in 0..amount {
             let item = src.pop().unwrap();

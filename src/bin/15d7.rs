@@ -182,10 +182,10 @@ fn assemble_circuit<'a>(
     loop {
         for Instruction { src, dest } in input.lines().map(parse_instruction) {
             let val = get_val(src, &wires);
-            if let Some((wire_id, _)) = &override_ {
-                if wire_id == &dest {
-                    continue;
-                }
+            if let Some((wire_id, _)) = &override_
+                && wire_id == &dest
+            {
+                continue;
             }
             wires.insert(dest, val);
         }

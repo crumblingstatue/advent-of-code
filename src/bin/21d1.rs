@@ -8,10 +8,10 @@ fn part1(input: &str) -> i64 {
     let mut prev = None;
     let mut increases = 0;
     for m in measurements(input) {
-        if let Some(prev) = prev {
-            if m > prev {
-                increases += 1;
-            }
+        if let Some(prev) = prev
+            && m > prev
+        {
+            increases += 1;
         }
         prev = Some(m);
     }

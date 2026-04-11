@@ -1,5 +1,3 @@
-#![feature(array_windows)]
-
 use std::{cmp::Ordering, num::ParseIntError, str::FromStr};
 
 #[cfg(test)]

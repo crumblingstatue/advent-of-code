@@ -12,18 +12,18 @@ impl<'a> CmdLine<'a> {
             if let Some(dir) = cmd.strip_prefix("cd ") {
                 Self::Cd { dest: dir }
             } else if cmd == "ls" {
-                return Self::Ls;
+                Self::Ls
             } else {
                 panic!("Invalid command: `{cmd}`");
             }
         } else if let Some(dir) = line.strip_prefix("dir ") {
-            return Self::OutDir { name: dir };
+            Self::OutDir { name: dir }
         } else {
             let (size, name) = line.split_once(' ').unwrap();
-            return Self::OutFile {
+            Self::OutFile {
                 size: size.parse().unwrap(),
                 name,
-            };
+            }
         }
     }
 }

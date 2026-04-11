@@ -1,4 +1,4 @@
-#![feature(iter_array_chunks, array_try_map, let_chains)]
+#![feature(iter_array_chunks, array_try_map)]
 
 #[derive(Debug)]
 struct Mul {

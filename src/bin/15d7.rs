@@ -59,7 +59,7 @@ enum Token<'a> {
     Terminator,
 }
 
-fn parse_single_token(word: &str) -> Token {
+fn parse_single_token(word: &str) -> Token<'_> {
     let first_char = word.chars().next().unwrap();
     if word == "->" {
         Token::Terminator
@@ -126,7 +126,7 @@ fn parse_expr<'a>(words: &mut impl Iterator<Item = &'a str>) -> Expr<'a> {
     }
 }
 
-fn parse_instruction(line: &str) -> Instruction {
+fn parse_instruction(line: &str) -> Instruction<'_> {
     let mut words = line.split_whitespace();
     let src = parse_expr(&mut words);
     let dest = words.next().unwrap();

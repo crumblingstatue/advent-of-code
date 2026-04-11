@@ -13,12 +13,12 @@ fn priority(item: u8) -> u8 {
 
 type Rucksack<'a> = (&'a [u8], &'a [u8]);
 
-fn rucksack(input: &[u8]) -> Rucksack {
+fn rucksack(input: &[u8]) -> Rucksack<'_> {
     let middle = input.len() / 2;
     input.split_at(middle)
 }
 
-fn rucksacks(input: &str) -> impl Iterator<Item = Rucksack> {
+fn rucksacks(input: &str) -> impl Iterator<Item = Rucksack<'_>> {
     input.lines().map(|l| rucksack(l.as_bytes()))
 }
 
@@ -36,7 +36,7 @@ fn part1(input: &str) -> u32 {
 
 type Group<'a> = [&'a [u8]; 3];
 
-fn groups(input: &str) -> impl Iterator<Item = Group> {
+fn groups(input: &str) -> impl Iterator<Item = Group<'_>> {
     input.lines().map(|l| l.as_bytes()).array_chunks()
 }
 
@@ -52,7 +52,7 @@ fn part2(input: &str) -> u32 {
             }
             counts
                 .into_iter()
-                .filter(|&(_k, v)| (v == 3))
+                .filter(|&(_k, v)| v == 3)
                 .map(|(k, _v)| priority(k) as u32)
                 .sum::<u32>()
         })

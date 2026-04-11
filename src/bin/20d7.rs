@@ -10,7 +10,7 @@ struct BagRule<'a> {
     contents: Vec<BagContent<'a>>,
 }
 
-fn parse_rules(input: &str) -> Vec<BagRule> {
+fn parse_rules(input: &str) -> Vec<BagRule<'_>> {
     input
         .lines()
         .filter(|l| !l.is_empty())
@@ -18,7 +18,7 @@ fn parse_rules(input: &str) -> Vec<BagRule> {
         .collect()
 }
 
-fn parse_rule(input: &str) -> BagRule {
+fn parse_rule(input: &str) -> BagRule<'_> {
     let mut cursor = input.find("bags contain").unwrap();
     let color = &input[..cursor - 1];
     cursor += 13;
@@ -32,7 +32,7 @@ fn parse_rule(input: &str) -> BagRule {
     BagRule { color, contents }
 }
 
-fn parse_content(mut input: &str) -> Option<BagContent> {
+fn parse_content(mut input: &str) -> Option<BagContent<'_>> {
     input = input.trim_start();
     let first_space = input.find(' ').unwrap();
     let n = &input[..first_space];

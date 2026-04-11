@@ -14,7 +14,7 @@ impl<'a> SignalNote<'a> {
     }
 }
 
-fn notes(input: &str) -> Vec<SignalNote> {
+fn notes(input: &str) -> Vec<SignalNote<'_>> {
     input.lines().map(SignalNote::from_str).collect_vec()
 }
 

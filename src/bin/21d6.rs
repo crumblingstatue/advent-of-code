@@ -91,7 +91,7 @@ fn cycle_test() {
         } else {
             eprint!("After {i} days: ");
         }
-        assert_eq!(test_school, School::from_fishes_iter(day.iter().cloned()));
+        assert!(test_school == School::from_fishes_iter(day.iter().cloned()));
         test_school.do_sim_cycle();
         eprintln!("[OK]");
     }

@@ -1,16 +1,5 @@
-use std::fmt::Debug;
-
 #[derive(PartialEq)]
 struct School([u64; 10]);
-
-impl Debug for School {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        for i in 0..=8 {
-            write!(f, "{}:{}, ", i, self.0[i])?;
-        }
-        Ok(())
-    }
-}
 
 impl School {
     fn from_fishes_iter(fishes: impl Iterator<Item = u64>) -> School {
